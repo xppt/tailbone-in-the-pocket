@@ -1,0 +1,4 @@
+{%- assign path = include.url | remove_first: 'https://t.me/' | split: '/' -%}
+{%- if path[0] == 'c' -%}
+  tg://privatepost?channel={{ path[1] }}&post={{ path[2] | replace_first: '?', '&' }}
+{%- endif -%}

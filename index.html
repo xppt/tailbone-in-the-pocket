@@ -1,0 +1,53 @@
+---
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Tailbone in the pocket</title>
+    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+    <script src="{{ '/assets/search.js' | relative_url }}" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Рекапы</h1>
+      </header>
+
+      <form class="search" role="search" hidden>
+        <label for="search">Фильтр</label>
+        <div class="search-controls">
+          <input
+            id="search" type="search"
+            autocomplete="off" spellcheck="false" enterkeyhint="search"
+            aria-controls="items"
+          >
+          <button type="button" id="clear-search" hidden>Сброс</button>
+        </div>
+      </form>
+
+      <ul class="items" id="items">
+        {% for item in site.data.links.items %}
+        {% capture telegram_url %}{% include telegram-url.html url=item.url %}{% endcapture %}
+        <li class="item">
+          <p class="item-description" lang="ru">{% if item.date %}<strong class="item-date"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time></strong>{% endif %}{{ item.desc | strip | escape | newline_to_br }}</p>
+          <div class="item-links">
+            <a class="telegram-link" href="{{ telegram_url | strip | escape }}">Tg link</a>
+            <a class="web-link" href="{{ item.url | escape }}">{{ item.url | escape }}</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <p class="empty-state" id="no-results" hidden>Не нашлось.</p>
+
+      <p>
+        <a href="https://github.com/xppt/tailbone-in-the-pocket/blob/master/_data/links.yml">
+          Редактировать список
+        </a>
+      </p>
+    </main>
+  </body>
+</html>
